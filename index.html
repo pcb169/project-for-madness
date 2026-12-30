@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090c10">
+    <title>Grand Prix Replay</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="screen">
+      <header class="masthead">
+        <div class="event-heading">
+          <p class="eyebrow">FORMULA ONE · HISTORICAL REPLAY</p>
+          <h1 id="event-title">Monaco Grand Prix</h1>
+          <p class="event-meta"><span id="event-year">2025</span><span class="meta-divider">/</span><span id="circuit-name">Monte Carlo</span></p>
+        </div>
+        <nav class="event-navigation" aria-label="Choose a season and Grand Prix">
+          <button id="previous-event" class="nav-arrow" type="button" aria-label="Previous Grand Prix" title="Previous Grand Prix">←</button>
+          <label class="sr-only" for="season-select">Season</label>
+          <select id="season-select" aria-label="Season"></select>
+          <label class="sr-only" for="event-select">Grand Prix</label>
+          <select id="event-select" aria-label="Grand Prix" disabled></select>
+          <button id="next-event" class="nav-arrow" type="button" aria-label="Next Grand Prix" title="Next Grand Prix">→</button>
+          <button id="activity-toggle" class="activity-toggle" type="button" aria-expanded="false" aria-controls="activity-sidebar">Activity</button>
+        </nav>
+      </header>
+
+      <section class="track-stage" aria-label="Animated Grand Prix circuit replay">
+        <svg id="track" viewBox="0 0 1000 680" role="img" aria-labelledby="track-title track-description">
+          <title id="track-title">Circuit outline and race positions</title>
+          <desc id="track-description">A circuit outline with animated, team-colored driver markers.</desc>
+          <path id="track-halo" class="track-halo"></path>
+          <path id="track-line" class="track-line"></path>
+          <path id="start-line" class="start-line"></path>
+          <g id="markers"></g>
+        </svg>
+        <p id="status-message" class="status-message">Loading race data…</p>
+      </section>
+
+      <aside id="activity-sidebar" class="activity-sidebar" aria-label="Replay activity">
+        <div class="activity-heading">
+          <p class="eyebrow">UNDER THE HOOD</p>
+          <div class="activity-title-row">
+            <h2>Replay activity</h2>
+            <button id="activity-close" class="activity-close" type="button" aria-label="Close activity sidebar" title="Close activity sidebar">×</button>
+          </div>
+          <p id="activity-current" class="activity-current">Starting up…</p>
+        </div>
+        <ol id="activity-feed" class="activity-feed" aria-live="polite" aria-relevant="additions"></ol>
+        <p id="activity-source" class="activity-footnote">Race data sources</p>
+      </aside>
+
+      <footer class="replay-footer">
+        <div class="race-progress">
+          <span id="lap-readout" class="lap-readout">LAP — / —</span>
+          <span id="race-clock" class="race-clock">Historical timing</span>
+        </div>
+        <div class="replay-controls" aria-label="Replay controls">
+          <button id="play-toggle" class="control-button" type="button" aria-label="Pause replay" title="Pause replay">Ⅱ</button>
+          <input id="timeline" class="timeline" type="range" min="0" max="1000" value="0" aria-label="Replay position" disabled>
+          <button id="speed-toggle" class="speed-button" type="button" title="Change replay speed">20×</button>
+        </div>
+        <p class="data-credit">
+          <span id="offline-source" hidden>Lap times / positions: <a href="https://api.jolpi.ca/" target="_blank" rel="noreferrer">Jolpica</a> · GPS / team colors: <a href="https://openf1.org/" target="_blank" rel="noreferrer">OpenF1</a></span>
+          <span id="online-source">Race data: <a href="https://openf1.org/" target="_blank" rel="noreferrer">OpenF1</a></span>
+        </p>
+      </footer>
+    </main>
+    <script type="module" src="src/app.mjs"></script>
+  </body>
+</html>
